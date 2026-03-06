@@ -1,0 +1,386 @@
+@import url(globals.css);
+
+:root {
+  --bg-main: #121212;
+  --text-main: #f3f3f3;
+  --text-soft: #b3b3b3;
+  --accent: #d6df52;
+  --line: rgba(255, 255, 255, 0.12);
+  --row-hover: rgba(255, 255, 255, 0.06);
+  --max-width: 1200px;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Quicksand", sans-serif;
+  background: linear-gradient(to bottom, #a855f7 0%, #5a2285 30%, #121212 65%, #121212 100%);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* =========================
+   NAV - BASE MOBILE
+   ========================= */
+.main-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.logo img {
+  height: 38px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--nav-links), var(--highlight));
+  transition: 0.3s;
+}
+
+.main-nav a:hover {
+  color: var(--nav-links);
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+#menu-toggle {
+  display: none;
+}
+
+.menu-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-icon span {
+  width: 28px;
+  height: 3px;
+  background-color: #fff;
+  border-radius: 2px;
+  transition: 0.3s ease;
+}
+
+.nav-links {
+  list-style: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 100%;
+  margin: 0;
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  background-color: rgba(15, 15, 30, 0.98);
+  transform: translateY(-140%);
+  transition: transform 0.3s ease;
+}
+
+#menu-toggle:checked ~ .nav-links {
+  transform: translateY(0);
+}
+
+/* =========================
+   HERO - BASE MOBILE
+   ========================= */
+.playlist-hero {
+  padding: 2rem 1rem 1.5rem;
+}
+
+.playlist-info {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.playlist-cover {
+  margin: 0;
+}
+
+.playlist-cover img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow);
+}
+
+.playlist-cover figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.playlist-meta {
+  max-width: 760px;
+}
+
+.playlist-type {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.playlist-meta h1 {
+  margin: 0 0 0.8rem;
+  font-size: 2.3rem;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.playlist-description,
+.playlist-details {
+  margin: 0.35rem 0;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   CONTENIDO
+   ========================= */
+.playlist-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.playlist-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.play-btn,
+.icon-btn {
+  border: none;
+  cursor: pointer;
+}
+
+.play-btn {
+  width: 3.3rem;
+  height: 3.3rem;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: #111;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.icon-btn {
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 1.3rem;
+  padding: 0.3rem 0.5rem;
+}
+
+/* =========================
+   TABLA
+   ========================= */
+.song-list-section {
+  overflow-x: auto;
+}
+
+.song-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  color: var(--text-main);
+}
+
+.song-table thead th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.song-table tbody td {
+  padding: 0.9rem 0.75rem;
+  vertical-align: middle;
+  font-size: 0.95rem;
+}
+
+.song-table tbody tr:hover {
+  background-color: var(--row-hover);
+}
+
+.song-info {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.song-info img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 0.2rem;
+}
+
+.song-info h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #fff36b;
+}
+
+.song-info p {
+  margin: 0.15rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+/* =========================
+   TABLET
+   ========================= */
+@media (min-width: 768px) {
+  .main-nav {
+    padding: 1rem 5%;
+  }
+
+  .menu-icon {
+    display: none;
+  }
+
+  .nav-links {
+    position: static;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    flex-direction: row;
+    gap: 1.5rem;
+    background-color: transparent;
+    transform: none;
+  }
+
+  .playlist-hero {
+    padding: 3rem 2rem 2rem;
+  }
+
+  .playlist-info {
+    flex-direction: row;
+    align-items: flex-end;
+    text-align: left;
+    gap: 2rem;
+  }
+
+  .playlist-cover img {
+    width: 220px;
+    height: 220px;
+  }
+
+  .playlist-meta h1 {
+    font-size: 4rem;
+  }
+
+  .playlist-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* =========================
+   DESKTOP
+   ========================= */
+@media (min-width: 1024px) {
+  .main-nav {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1rem 2rem;
+  }
+
+  .playlist-info {
+    padding: 0 2rem;
+  }
+
+  .playlist-content {
+    padding: 1.5rem 2rem 3rem;
+  }
+
+  .playlist-cover img {
+    width: 230px;
+    height: 230px;
+  }
+
+  .playlist-meta h1 {
+    font-size: 5rem;
+  }
+
+  .playlist-description,
+  .playlist-details {
+    font-size: 1rem;
+  }
+}
+
+/* =========================
+   LARGE DESKTOP
+   ========================= */
+@media (min-width: 1280px) {
+  .playlist-meta h1 {
+    font-size: 5.5rem;
+  }
+
+  .playlist-info {
+    gap: 2.5rem;
+  }
+}

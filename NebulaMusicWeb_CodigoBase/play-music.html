@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nébula Music - Playlist</title>
+  <link rel="stylesheet" href="styles/play-music.css" />
+</head>
+<body>
+    <nav class="main-nav">
+        <a class="logo" href="./index.html">
+            <img src="./imgs/nebula-03.svg">
+        </a>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <ul class="nav-links">
+            <li>
+                <a href="./about.html">Nosotros</a>
+            </li>
+            <li>
+                <a href="./comunidad.html">Comunidad</a>
+            </li>
+            <li>
+                <a href="./iniciar-sesion.html">Iniciar Sesión</a>
+            </li>
+        </ul>
+    </nav>
+  <main>
+    <section class="playlist-hero" aria-labelledby="playlist-title">
+      <article class="playlist-info">
+        <figure class="playlist-cover">
+          <img
+            src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=500&auto=format&fit=crop"
+            alt="Portada de la playlist Top Groups of 2020"
+          />
+          <figcaption>PLAYLIST</figcaption>
+        </figure>
+
+        <header class="playlist-meta">
+          <p class="playlist-type">Playlist</p>
+          <h1 id="playlist-title">Top Groups of 2020</h1>
+          <p class="playlist-description">
+            The Global Top Groups of 2020. Cover: <strong>BTS</strong>
+          </p>
+          <p class="playlist-details">
+            <strong>Nébula Music</strong> · 29,131 “me gusta” · 50 canciones, 3 h 14 min
+          </p>
+        </header>
+      </article>
+    </section>
+
+    <section class="playlist-content" aria-label="Contenido de la playlist">
+      <header class="playlist-actions">
+        <button class="play-btn" aria-label="Reproducir playlist">▶</button>
+        <button class="icon-btn" aria-label="Agregar a favoritos">♥</button>
+        <button class="icon-btn" aria-label="Más opciones">•••</button>
+      </header>
+
+      <section class="song-list-section" aria-labelledby="songs-heading">
+        <h2 id="songs-heading" class="visually-hidden">Lista de canciones</h2>
+
+        <table class="song-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Título</th>
+              <th scope="col">Álbum</th>
+              <th scope="col">Fecha incorporación</th>
+              <th scope="col" aria-label="Duración">⏱</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>
+                <article class="song-info">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a2/BTS_-_Dynamite.png/250px-BTS_-_Dynamite.png"
+                    alt="Portada de Dynamite"
+                  />
+                  <div>
+                    <h3>Dynamite</h3>
+                    <p>BTS</p>
+                  </div>
+                </article>
+              </td>
+              <td>Dynamite (DayTime Version)</td>
+              <td>1 dic 2020</td>
+              <td>3:19</td>
+            </tr>
+
+            <tr>
+              <td>2</td>
+              <td>
+                <article class="song-info">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/en/thumb/9/92/Maroon_5_-_Memories.png/250px-Maroon_5_-_Memories.png"
+                    alt="Portada de Memories"
+                  />
+                  <div>
+                    <h3>Memories</h3>
+                    <p>Maroon 5</p>
+                  </div>
+                </article>
+              </td>
+              <td>JORDI (Deluxe)</td>
+              <td>1 dic 2020</td>
+              <td>3:09</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
